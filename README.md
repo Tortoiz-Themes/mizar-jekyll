@@ -11,6 +11,8 @@ Your own Linktree-style page on GitHub Pages, set up in one YAML file. For write
 
 On 7 December 2026, Google PageSpeed Insights gave the demo 100 for Performance, Accessibility, Best Practices and SEO, on mobile and desktop.
 
+Prefer Astro? [Mizar for Astro](https://github.com/Tortoiz-Themes/mizar-astro) looks exactly the same ([live demo](https://mizar-astro.tortoizthemes.com)). Pick the one that fits the tools you like.
+
 ## Quick start: 5 steps, no terminal
 
 1. Click **[Use this template](https://github.com/new?template_name=mizar-jekyll&template_owner=Tortoiz-Themes)**, then **Create repository**.
