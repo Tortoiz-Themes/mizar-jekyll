@@ -1,23 +1,19 @@
-# Mizar
+# Mizar: a free link-in-bio theme for Jekyll
 
-A free link-in-bio page for Jekyll and GitHub Pages. Your photo, name and a few words, one main button, your social icons and a list of links, laid out like a writer's page rather than a stack of identical buttons. Everything lives in one file.
+Your own Linktree-style page on GitHub Pages, set up in one YAML file. For writers, creators and anyone who needs one link for their social bios, without another account, ads or tracking.
 
-**[Live demo](https://mizar.tortoizthemes.com)** · MIT licence · by [Tortoiz Themes](https://tortoizthemes.com)
+**[Live demo](https://mizar.tortoizthemes.com)** · **[Use this template](https://github.com/new?template_name=mizar-jekyll&template_owner=Tortoiz-Themes)** · **[Docs](https://tortoizthemes.com/docs/mizar/)** · MIT licence
 
-## What you get
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/screenshot-dark.jpg">
+  <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar Hale, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
+</picture>
 
-- **One file to edit.** Your profile, links, icons, colours and even the theme's own few words are in `_data/mizar.yml`, with a comment on every field.
-- **Free hosting on GitHub Pages.** No GitHub Actions, no build tools, no custom plugins. Edit the file on github.com and your page updates in about a minute.
-- **Links that tell people where they go.** Each link can have a small label ("Newsletter", "Podcast") and a one-line note, and shows the site it leads to, so visitors know what they're tapping.
-- **Three colour presets** (ink, moss, clay), each with a light and a dark version. Pick one with one line.
-- **Light and dark mode.** It follows the visitor's phone or computer, with a switch that remembers their choice.
-- **Fast.** One small font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers.
-- **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
-- **Share-ready.** A share picture for social media, a sitemap, and structured data that tells search engines who the page is about.
+<!-- After launch: one dated PageSpeed line here, with the real result only. -->
 
-## Quick start
+## Quick start: 5 steps, no terminal
 
-1. Click **Use this template** at the top of this page, then **Create a new repository**.
+1. Click **[Use this template](https://github.com/new?template_name=mizar-jekyll&template_owner=Tortoiz-Themes)**, then **Create repository**.
 2. Name it `your-username.github.io`. (Any other name works too; see the note below.)
 3. In the new repository, open **Settings → Pages**. Under **Build and deployment**, pick **Deploy from a branch**, then `main` and `/ (root)`, and save.
 4. Open `_data/mizar.yml`, click the pencil icon, change it to your name, words and links, and commit.
@@ -25,9 +21,28 @@ A free link-in-bio page for Jekyll and GitHub Pages. Your photo, name and a few 
 
 Your page is live at `https://your-username.github.io` a minute or two later. Paste that address into your Instagram, TikTok, X or YouTube bio.
 
-Named the repository something else, like `links`? Then your page lives at `https://your-username.github.io/links`: set `url: "https://your-username.github.io"` and `baseurl: "/links"` in `_config.yml`.
+> [!IMPORTANT]
+> Use **Use this template**, not **Fork**. A template gives you a clean copy of your own. A fork stays linked to this repository, so your personal changes can end up as pull requests here.
 
-Want your own domain, like `links.yourname.com`? Add it under **Settings → Pages → Custom domain**, and set `url` to it.
+- **Another repository name**, like `links`? Your page lives at `https://your-username.github.io/links`: set `url: "https://your-username.github.io"` and `baseurl: "/links"` in `_config.yml`.
+- **Your own domain**, like `links.yourname.com`? Add it under **Settings → Pages → Custom domain**, and set `url` to it.
+
+## What you get
+
+- **One file to edit.** Profile, links, icons, colours and the theme's own few words all live in `_data/mizar.yml`, with a comment on every field.
+- **Free hosting on GitHub Pages.** No GitHub Actions, no build tools, no custom plugins. Edit on github.com and the page updates in about a minute.
+- **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast") and a one-line note, and shows the site it leads to.
+- **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
+- **Light and dark mode** that follows the visitor's device, with a switch that remembers their choice.
+- **Fast and private.** One small font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers.
+- **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
+- **Share-ready.** A share picture for social media, a sitemap, and structured data that tells search engines who the page is about.
+
+## What Mizar is not
+
+- **Not a website.** It's one page on purpose. For a blog or portfolio, see [Need more than one page?](#need-more-than-one-page) below.
+- **No analytics, newsletter box or editor built in.** It sends nothing anywhere, so there's no cookie banner to add. You can paste your own analytics snippet into `_includes/head.html` if you want one.
+- **Not a hosted service.** Your page lives in your own GitHub repository, and you own every file.
 
 ## Edit your page
 
@@ -66,14 +81,30 @@ social:
 - **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website and email. Any other name shows a globe. Add `label:` to change what screen readers say.
 - **Bio:** `*stars*` make words bold and `[text](https://…)` makes a link.
 - **Your photo:** put a square picture (at least 192 × 192, JPG, PNG or WebP) in `assets/images/` and set `avatar:` to its path.
-- **Share picture:** the image shown when someone shares your page. Set `share_image:` to a 1200 × 630 JPG or PNG. Leave it empty and your avatar is used instead (unless it's an SVG, which social sites can't show).
+- **Share picture:** set `share_image:` to a 1200 × 630 JPG or PNG. Leave it empty and your avatar is used instead (unless it's an SVG, which social sites can't show).
 - **Another language:** change the lines under `words:` at the bottom of the file, and set `lang:` in `_config.yml`.
 
 ## Colours and fonts
 
-- The presets live in `_includes/css/tokens.css`. To make your own, copy the `moss` line, change the two colours (one for light mode, one for dark) and use its name in `preset:`. Check that white text on your light colour still reads well.
+- The presets live in `_includes/css/tokens.css`. To make your own, copy the `moss` line, change the two colours (one for light mode, one for dark) and use its name in `preset:`. Run `node scripts/contrast.mjs` (after adding your colours to it) to check they're readable.
 - Your name and bio use Source Serif 4 (self-hosted, 51 KB). Everything else uses each visitor's own system font.
 - The CSS is plain CSS, not Sass, because GitHub Pages runs an old Sass that can't read modern CSS.
+
+## Show us your page
+
+Made a page with Mizar? Share it in **[Show your page](https://github.com/Tortoiz-Themes/mizar-jekyll/discussions)**. We add good ones to a "Built with Mizar" list here.
+
+## Help make Mizar better
+
+You don't need to write much code to help:
+
+- **Add a social icon** someone asked for.
+- **Translate the `words:` block** into your language.
+- **Suggest a colour preset** that passes the contrast check.
+
+Each of these has a [good first issue](https://github.com/Tortoiz-Themes/mizar-jekyll/labels/good%20first%20issue) waiting. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the page on your computer and the four checks every change must pass. Found a bug? [Open an issue](https://github.com/Tortoiz-Themes/mizar-jekyll/issues/new/choose).
+
+If Mizar saved you time, a star helps other people find it.
 
 ## The footer credit
 
@@ -81,7 +112,7 @@ The footer says "Theme by Tortoiz Themes" with a link. It's how other people fin
 
 ## Need more than one page?
 
-Mizar is one page on purpose. If you need a blog, a portfolio or a full website, take a look at our Jekyll themes:
+If you need a blog, a portfolio or a full website, take a look at our Jekyll themes:
 
 - [Alcor](https://tortoizthemes.com/products/alcor/) (free): a one-page site for freelancers and studios
 - [Spica](https://tortoizthemes.com/products/spica/): a personal blog with a fixed sidebar
@@ -101,6 +132,9 @@ bundle exec jekyll serve
 
 Then open http://localhost:4000. The `Gemfile` uses the same versions GitHub Pages runs (Jekyll 3.10), so what you see locally is what goes live.
 
-## Licence
+## Licence and credits
 
-MIT, for the code, the demo avatar and the share picture. Source Serif 4 is under the SIL Open Font License, and the brand icons come from [Simple Icons](https://simpleicons.org) (CC0). See [LICENSE](LICENSE).
+MIT, for the code, the demo avatar and the share picture. See [LICENSE](LICENSE).
+
+- [Source Serif 4](https://github.com/adobe-fonts/source-serif) by Adobe, under the SIL Open Font License.
+- Brand icons from [Simple Icons](https://simpleicons.org) (CC0). The brands are trademarks of their owners.

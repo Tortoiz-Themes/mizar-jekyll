@@ -10,4 +10,5 @@ Gemfile.lock
 
 # Our own tools: kept on this machine, never in the public theme repo.
 research/
-scripts/
+scripts/*
+!scripts/contrast.mjs

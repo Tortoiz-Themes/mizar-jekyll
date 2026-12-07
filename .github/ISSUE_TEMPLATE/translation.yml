@@ -1,0 +1,28 @@
+name: Translation of the theme's words
+description: Share the words block in another language.
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Português (Brasil), pt-BR
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: The words block
+      description: Copy the words block from the bottom of _data/mizar.yml and translate the text after each colon.
+      render: yaml
+      value: |
+        words:
+          skip_link: Skip to links
+          links: Links
+          theme_switch: Light or dark
+          credit: Theme by
+          not_found_title: This page doesn't exist.
+          not_found_text: The link may be old, or mistyped.
+          not_found_button: Back to the links
+    validations:
+      required: true

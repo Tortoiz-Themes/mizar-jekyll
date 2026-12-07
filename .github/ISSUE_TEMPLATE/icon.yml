@@ -1,0 +1,22 @@
+name: Add a social icon
+description: Ask for an icon that isn't in the list yet.
+labels: [icon]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Which service?
+      placeholder: Pinterest, Ko-fi, Letterboxd…
+    validations:
+      required: true
+  - type: input
+    id: simpleicons
+    attributes:
+      label: Its page on simpleicons.org (if it has one)
+      placeholder: https://simpleicons.org/?q=pinterest
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Want to add it yourself?
+      options:
+        - label: Yes, I'll send a pull request (CONTRIBUTING.md shows how)

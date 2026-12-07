@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Show your page or ask a question
+    url: https://github.com/Tortoiz-Themes/mizar-jekyll/discussions
+    about: Share the page you made with Mizar, or ask how to do something.
+  - name: Documentation
+    url: https://tortoizthemes.com/docs/mizar/
+    about: Setup, every setting in mizar.yml, custom domains.

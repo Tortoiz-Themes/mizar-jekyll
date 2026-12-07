@@ -23,4 +23,5 @@ exclude:
   - Gemfile.lock
   - README.md
   - CHANGELOG.md
+  - CONTRIBUTING.md
   - LICENSE
