@@ -86,29 +86,15 @@ social:
 
 ## Colours and fonts
 
-- The presets live in `_includes/css/tokens.css`. To make your own, copy the `moss` line, change the two colours (one for light mode, one for dark) and use its name in `preset:`. Run `node scripts/contrast.mjs` (after adding your colours to it) to check they're readable.
+- The presets live in `_includes/css/tokens.css`. To make your own, copy the `moss` line, change the two colours (one for light mode, one for dark) and use its name in `preset:`. Check that text on your colours stays readable with a free contrast checker such as [WebAIM's](https://webaim.org/resources/contrastchecker/) (aim for AA).
 - Your name and bio use Source Serif 4 (self-hosted, 51 KB). Everything else uses each visitor's own system font.
 - The CSS is plain CSS, not Sass, because GitHub Pages runs an old Sass that can't read modern CSS.
-
-## Show us your page
-
-Made a page with Mizar? Share it in **[Show your page](https://github.com/Tortoiz-Themes/mizar-jekyll/discussions)**. We add good ones to a "Built with Mizar" list here.
-
-## Help make Mizar better
-
-You don't need to write much code to help:
-
-- **Add a social icon** someone asked for.
-- **Translate the `words:` block** into your language.
-- **Suggest a colour preset** that passes the contrast check.
-
-Each of these has a [good first issue](https://github.com/Tortoiz-Themes/mizar-jekyll/labels/good%20first%20issue) waiting. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the page on your computer and the four checks every change must pass. Found a bug? [Open an issue](https://github.com/Tortoiz-Themes/mizar-jekyll/issues/new/choose).
-
-If Mizar saved you time, a star helps other people find it.
 
 ## The footer credit
 
 The footer says "Theme by Tortoiz Themes" with a link. It's how other people find this free theme, so we'd be grateful if you keep it. To remove it, set `credit: false` under `footer:` in `_data/mizar.yml`.
+
+If Mizar saved you time, a star on this repository helps other people find it.
 
 ## Need more than one page?
 
