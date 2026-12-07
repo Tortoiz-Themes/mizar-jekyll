@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-07)
 
 First release: a one-page link-in-bio theme for Jekyll and GitHub Pages.
 
