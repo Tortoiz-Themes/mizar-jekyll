@@ -90,6 +90,10 @@ social:
 - Your name and bio use Source Serif 4 (self-hosted, 51 KB). Everything else uses each visitor's own system font.
 - The CSS is plain CSS, not Sass, because GitHub Pages runs an old Sass that can't read modern CSS.
 
+## Show us your page
+
+Made a page with Mizar? Post the link in **[Show your page](https://github.com/Tortoiz-Themes/mizar-jekyll/discussions)**. We add good ones to a "Built with Mizar" list here.
+
 ## The footer credit
 
 The footer says "Theme by Tortoiz Themes" with a link. It's how other people find this free theme, so we'd be grateful if you keep it. To remove it, set `credit: false` under `footer:` in `_data/mizar.yml`.
