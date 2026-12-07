@@ -90,6 +90,11 @@ social:
 - Your name and bio use Source Serif 4 (self-hosted, 51 KB). Everything else uses each visitor's own system font.
 - The CSS is plain CSS, not Sass, because GitHub Pages runs an old Sass that can't read modern CSS.
 
+## Bugs and feature ideas
+
+- **Something not working?** [Open an issue](https://github.com/Tortoiz-Themes/mizar-jekyll/issues/new) with your page's address and the browser you used.
+- **An idea for Mizar?** [Open an issue](https://github.com/Tortoiz-Themes/mizar-jekyll/issues/new) and tell us what you'd like and why. We read every one and add the ideas that keep Mizar simple.
+
 ## Show us your page
 
 Made a page with Mizar? Post the link in **[Show your page](https://github.com/Tortoiz-Themes/mizar-jekyll/discussions)**. We add good ones to a "Built with Mizar" list here.
