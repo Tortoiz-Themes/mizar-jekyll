@@ -1,0 +1,11 @@
+{%- comment -%} The theme's only script: the light/dark switch. Under 1 KB. {%- endcomment -%}
+<script>
+document.querySelectorAll('[data-theme-switch]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var r = document.documentElement;
+    var dark = r.dataset.theme ? r.dataset.theme === 'dark' : r.dataset.scheme ? r.dataset.scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('mizar-theme', r.dataset.theme); } catch (e) {}
+  });
+});
+</script>

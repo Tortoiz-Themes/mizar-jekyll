@@ -1,0 +1,38 @@
+{%- comment -%}
+  Title, description and the preview card people see when the page is shared.
+  Written by hand rather than with jekyll-seo-tag, so the share picture can come from mizar.yml
+  (share_image, or the avatar when it isn't an SVG: social sites can't show SVG previews).
+{%- endcomment -%}
+{%- assign m = site.data.mizar -%}
+{%- assign p = m.profile -%}
+{%- assign name = site.title | default: p.name -%}
+{%- if page.title %}{% capture title %}{{ page.title }} · {{ name }}{% endcapture %}{% else %}{% assign title = name %}{% endif -%}
+{%- assign description = page.description | default: site.description | default: p.line -%}
+{%- assign share = m.share_image | default: '' -%}
+{%- assign card = 'summary_large_image' -%}
+{%- if share == '' and p.avatar and p.avatar != '' -%}{% unless p.avatar contains '.svg' %}{% assign share = p.avatar %}{% assign card = 'summary' %}{% endunless %}{%- endif %}
+<title>{{ title | strip }}</title>
+{%- if description %}
+<meta name="description" content="{{ description | strip_html | strip }}">
+{%- endif %}
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ title | strip }}">
+{%- if description %}
+<meta property="og:description" content="{{ description | strip_html | strip }}">
+{%- endif %}
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:site_name" content="{{ name }}">
+{%- if share != '' %}
+<meta property="og:image" content="{{ share | absolute_url }}">
+{%- if p.name %}
+<meta property="og:image:alt" content="{{ p.name }}">
+{%- endif %}
+{%- endif %}
+<meta name="twitter:card" content="{% if share != '' %}{{ card }}{% else %}summary{% endif %}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- if page.url == '/' %}
+{% include schema.html %}
+{%- endif %}

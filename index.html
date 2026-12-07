@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- assign m = site.data.mizar -%}
+{%- assign p = m.profile -%}
+{%- assign w = m.words -%}
+{%- assign shown = m.links | where_exp: "l", "l.hidden != true" -%}
+{%- if shown.size > 0 %}<a class="skip-link" href="#links">{{ w.skip_link | default: "Skip to links" }}</a>{% endif %}
+<main class="page" id="main">
+  <header class="profile">
+    {%- if p.avatar and p.avatar != '' %}
+    <img class="profile__avatar" src="{{ p.avatar | relative_url }}" alt="" width="96" height="96" fetchpriority="high">
+    {%- else %}
+    {%- assign words = p.name | split: ' ' %}
+    <span class="profile__avatar profile__avatar--initials" aria-hidden="true">{{ words.first | slice: 0 }}{% if words.size > 1 %}{{ words.last | slice: 0 }}{% endif %}</span>
+    {%- endif %}
+    <div class="profile__text">
+      <h1 class="profile__name">{{ p.name }}</h1>
+      {%- if p.line and p.line != '' %}
+      <p class="profile__line">{{ p.line }}</p>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if p.bio and p.bio != '' %}
+  <div class="bio">{{ p.bio | markdownify }}</div>
+  {%- endif %}
+
+  {%- assign has_button = false %}{% if p.button.url and p.button.label %}{% assign has_button = true %}{% endif %}
+  {%- if has_button or m.social.size > 0 %}
+  <div class="actions">
+    {%- if has_button %}
+    <a class="pill" href="{{ p.button.url }}">{{ p.button.label }}</a>
+    {%- endif %}
+    {%- if m.social.size > 0 %}
+    <ul class="social" role="list">
+      {%- for s in m.social %}
+      {%- capture name %}{% if s.label %}{{ s.label }}{% else %}{% include icon-label.html name=s.icon %}{% endif %}{% endcapture %}
+      <li><a class="social__link" href="{{ s.url }}" aria-label="{{ name | strip }}" title="{{ name | strip }}">{% include icon.html name=s.icon %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  {%- if shown.size > 0 %}
+  <h2 class="visually-hidden" id="links">{{ w.links | default: "Links" }}</h2>
+  <ul class="links" role="list">
+    {%- for l in shown %}
+    {%- comment -%} The grey label: the group, then where the link goes (a web address's domain, an email address or a phone number). {%- endcomment -%}
+    {%- assign where = '' %}
+    {%- if l.url contains '://' %}{% assign where = l.url | split: '://' | last | split: '/' | first | split: '?' | first | split: '#' | first | remove_first: 'www.' %}
+    {%- elsif l.url contains 'mailto:' %}{% assign where = l.url | remove_first: 'mailto:' | split: '?' | first %}
+    {%- elsif l.url contains 'tel:' %}{% assign where = l.url | remove_first: 'tel:' %}{% endif %}
+    <li>
+      <a class="link" href="{{ l.url | relative_url }}">
+        {%- if l.group or where != '' %}
+        <span class="link__kicker">{{ l.group }}{% if l.group and where != '' %} · {% endif %}{{ where }}</span>
+        {%- endif %}
+        <span class="link__title">{{ l.title }}</span>
+        {%- if l.note %}<span class="link__note">{{ l.note }}</span>{% endif %}
+        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</main>

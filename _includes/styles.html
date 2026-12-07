@@ -1,0 +1,11 @@
+{%- comment -%}
+  All CSS is inlined: one page, so no stylesheet request at all.
+  Plain CSS, not Sass: GitHub Pages runs Ruby Sass 3.7, which can't read modern CSS.
+{%- endcomment -%}
+<style>
+@layer tokens, base, page;
+{% include css/fonts.css %}
+{% include css/tokens.css %}
+{% include css/base.css %}
+{% include css/page.css %}
+</style>

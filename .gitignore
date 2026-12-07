@@ -1,0 +1,13 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+vendor/
+.bundle/
+node_modules/
+*.gem
+Gemfile.lock
+.claude/
+
+# Our own tools: kept on this machine, never in the public theme repo.
+research/
+scripts/

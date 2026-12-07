@@ -1,0 +1,24 @@
+/* Source Serif 4 (OFL, assets/fonts/OFL.txt): one variable file for weights 200–900, Latin subset, 51 KB, preloaded in head.html.
+   Roman only. There is no italic file, so the browser must never fake one (font-synthesis in base.css). */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('{{ "/assets/fonts/source-serif-4-latin-wght.woff2" | relative_url }}') format('woff2');
+}
+
+/* Fallbacks scaled to Source Serif 4's width (measured in Chrome), so the name and bio keep their line breaks
+   while the font loads. Georgia is on Windows, Mac and iOS; elsewhere the stack in tokens.css takes over. */
+@font-face {
+  font-family: 'Source Serif Fallback';
+  font-weight: 400;
+  src: local('Georgia');
+  size-adjust: 106.8%;
+}
+@font-face {
+  font-family: 'Source Serif Fallback';
+  font-weight: 700;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 92.3%;
+}

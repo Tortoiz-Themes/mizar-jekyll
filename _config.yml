@@ -1,0 +1,26 @@
+# Mizar demo site settings. Everything on the page itself is in _data/mizar.yml.
+# title: the browser tab and search result title (empty = your name from mizar.yml)
+# description: the line under it in search results and share previews (empty = your profile line)
+title: Mizar Hale
+description: Essays and a weekly letter about doing fewer things well.
+lang: en
+url: "https://mizar.tortoizthemes.com"
+baseurl: ""
+
+plugins:
+  - jekyll-sitemap
+
+# No GitHub Pages default theme: Mizar brings all its own CSS.
+# (Without this line GitHub Pages adds the Primer theme's stylesheet, which nothing here uses.)
+theme: null
+
+exclude:
+  - research
+  - scripts
+  - vendor
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CHANGELOG.md
+  - LICENSE

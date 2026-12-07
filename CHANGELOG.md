@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0 (unreleased)
+
+First release: a one-page link-in-bio theme for Jekyll and GitHub Pages.
+
+- Profile (avatar or initials, name, one line, bio), a main button, social icons and a list of links, all set in `_data/mizar.yml`.
+- Three colour presets (ink, moss, clay), light and dark mode with a remembered switch.
+- Source Serif 4 for the name and bio, the system font for everything else.
+- Share picture, ProfilePage structured data, sitemap and a 404 page.

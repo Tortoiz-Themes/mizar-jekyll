@@ -1,0 +1,26 @@
+{%- comment -%} Tells search engines who this page is about. Home page only. {%- endcomment -%}
+{%- assign m = site.data.mizar -%}
+{%- assign p = m.profile -%}
+{%- assign same = '' | split: '' -%}
+{%- for s in m.social %}{% unless s.url contains 'mailto:' %}{% assign same = same | push: s.url %}{% endunless %}{% endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ '/' | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ p.name | default: site.title | jsonify }},
+    {%- if p.line and p.line != '' %}
+    "description": {{ p.line | jsonify }},
+    {%- endif %}
+    {%- if p.avatar and p.avatar != '' %}
+    "image": {{ p.avatar | absolute_url | jsonify }},
+    {%- endif %}
+    {%- if same.size > 0 %}
+    "sameAs": {{ same | jsonify }},
+    {%- endif %}
+    "url": {{ '/' | absolute_url | jsonify }}
+  }
+}
+</script>
