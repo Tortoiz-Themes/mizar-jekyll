@@ -1,8 +1,8 @@
 # Mizar demo site settings. Everything on the page itself is in _data/mizar.yml.
 # title: the browser tab and search result title (empty = your name from mizar.yml)
 # description: the line under it in search results and share previews (empty = your profile line)
-title: Mizar Hale
-description: Essays and a weekly letter about doing fewer things well.
+title: Mizar — Link-in-bio theme for Jekyll
+description: A free link-in-bio theme for Jekyll. A short bio, social icons and all your links on one page.
 lang: en
 url: "https://mizar.tortoizthemes.com"
 baseurl: ""

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+- The demo page now belongs to "Mizar", with plain sample links, and the tab title reads "Mizar — Link-in-bio theme for Jekyll". New share picture to match.
+
 ## 1.0.0 (2026-12-07)
 
 First release: a one-page link-in-bio theme for Jekyll and GitHub Pages.

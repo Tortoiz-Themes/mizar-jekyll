@@ -6,7 +6,7 @@ Your own Linktree-style page on GitHub Pages, set up in one YAML file. For write
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/screenshot-dark.jpg">
-  <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar Hale, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
+  <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
 </picture>
 
 On 7 December 2026, Google PageSpeed Insights gave the demo 100 for Performance, Accessibility, Best Practices and SEO, on mobile and desktop.
@@ -55,10 +55,10 @@ preset: ink            # ink | moss | clay
 color_scheme: auto     # auto follows the visitor | light | dark
 
 profile:
-  name: Mizar Hale
+  name: Mizar
   avatar: /assets/images/avatar.svg   # empty = your initials
-  line: Essays on slow work · Lisbon
-  bio: Writing *The Long Way*, a weekly letter about doing fewer things, better.
+  line: Essays and a weekly letter
+  bio: A weekly letter about doing *fewer things, better*.
   button:                             # your one main link; delete to hide
     label: Subscribe to the letter
     url: https://example.com/subscribe
