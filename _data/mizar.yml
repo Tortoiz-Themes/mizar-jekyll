@@ -32,7 +32,10 @@ profile:
 #   group  a word for the small grey line above the title, e.g. Newsletter, Podcast, Shop (optional).
 #          That line also shows where the link goes: the site's domain, the email address or the phone number.
 #   note   one short line under the title (optional)
+#   image  a small square picture on the left, e.g. /assets/images/book.jpg, at least 112 × 112 (optional)
 #   hidden true keeps the link here but takes it off the page
+#
+# A line with only heading: puts a small heading between links, e.g.  - heading: Listen
 links:
   - group: Newsletter
     title: Read this week's letter
@@ -42,22 +45,31 @@ links:
     title: The book — out in March
     url: https://example.com/book
     note: Pre-order and get the first chapter now
+    image: /assets/images/link-book.svg
   - group: Essay
     title: The case for a slower inbox
     url: https://example.com/essays/slower-inbox
+  - heading: Listen and learn
   - group: Podcast
     title: A guest spot on a writing podcast
     url: https://example.com/podcast/episode-112
     note: Forty minutes on writing in public
+    image: /assets/images/link-podcast.svg
   - group: Workshop
     title: Two-day writing workshop
     url: https://example.com/workshop
+    image: /assets/images/link-workshop.svg
   - title: An old essay I'm keeping for later
     url: https://example.com/essays/draft
     hidden: true
 
 # Icons in a row under your profile. icon is one of:
-# instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website, email
+#   instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify,
+#   facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick,
+#   vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy,
+#   behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss,
+#   phone, email, website
+# Any other name shows the website globe. Add label: to change what screen readers say.
 social:
   - icon: instagram
     url: https://example.com/instagram
@@ -69,6 +81,15 @@ social:
     url: https://example.com/substack
   - icon: email
     url: mailto:hello@example.com
+
+# Visitor counts. Mizar sends nothing anywhere unless you fill this in.
+#   provider  plausible | umami | goatcounter | google
+#   id        Plausible: your domain · Umami: the website ID · GoatCounter: your code · Google: G-XXXXXXX
+#   script    only for a self-hosted Plausible, Umami or GoatCounter: the address of its script
+# Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
+analytics:
+#  provider: plausible
+#  id: links.example.com
 
 footer:
   # A short line at the bottom. Leave it empty to hide it.

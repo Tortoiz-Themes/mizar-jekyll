@@ -11,7 +11,7 @@ Your own Linktree-style page on GitHub Pages, set up in one YAML file. For write
 
 On 7 December 2026, Google PageSpeed Insights gave the demo 100 for Performance, Accessibility, Best Practices and SEO, on mobile and desktop.
 
-Prefer Astro? [Mizar for Astro](https://github.com/Tortoiz-Themes/mizar-astro) looks exactly the same ([live demo](https://mizar-astro.tortoizthemes.com)). Pick the one that fits the tools you like.
+Prefer Astro? [Mizar for Astro](https://github.com/Tortoiz-Themes/mizar-astro) looks exactly the same ([live demo](https://mizar-astro.tortoizthemes.com)). The Astro version also shows live data (your newest post, a countdown, GitHub stars) and makes a QR code of your page. Pick the one that fits the tools you like.
 
 ## Quick start: 5 steps, no terminal
 
@@ -43,17 +43,19 @@ The [full checklist](https://tortoizthemes.com/docs/mizar/deploy/#check-your-pag
 
 - **One file to edit.** Profile, links, icons, colours and the theme's own few words all live in `_data/mizar.yml`, with a comment on every field.
 - **Free hosting on GitHub Pages.** No GitHub Actions, no build tools, no custom plugins. Edit on github.com and the page updates in about a minute.
-- **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast") and a one-line note, and shows the site it leads to.
+- **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast"), a one-line note and a small picture, and shows the site it leads to. Headings split a long list into groups.
+- **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
 - **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
 - **Light and dark mode** that follows the visitor's device, with a switch that remembers their choice.
 - **Fast and private.** One small font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers.
 - **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
 - **Share-ready.** A share picture for social media, a sitemap, and structured data that tells search engines who the page is about.
+- **Analytics if you want it.** Plausible, Umami, GoatCounter or Google Analytics with two lines of settings. Off until you add them.
 
 ## What Mizar is not
 
 - **Not a website.** It's one page on purpose. For a blog or portfolio, see [Need more than one page?](#need-more-than-one-page) below.
-- **No analytics, newsletter box or editor built in.** It sends nothing anywhere, so there's no cookie banner to add. You can paste your own analytics snippet into `_includes/head.html` if you want one.
+- **No newsletter box or editor built in, and no tracking by default.** Out of the box it sends nothing anywhere, so there's no cookie banner to add. Analytics is there only if you switch it on.
 - **Not a hosted service.** Your page lives in your own GitHub repository, and you own every file.
 
 ## Edit your page
@@ -78,6 +80,8 @@ links:
     title: Read this week's letter
     url: https://example.com/letters/41
     note: On keeping a notebook you never reread   # optional
+    image: /assets/images/letter.jpg  # optional small picture
+  - heading: Listen                   # a small heading between links
   - title: An old essay
     url: https://example.com/essays/draft
     hidden: true                      # stays in the file, off the page
@@ -90,7 +94,10 @@ social:
 ```
 
 - **Links** can go to a web page, an email address (`mailto:you@example.com`), a phone number (`tel:+15550100`) or a file in your repository (`/assets/cv.pdf`).
-- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website and email. Any other name shows a globe. Add `label:` to change what screen readers say.
+- **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `assets/images/`. It shows beside the link.
+- **Headings:** a line with only `heading:` starts a new group of links under a small heading.
+- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say.
+- **Analytics:** fill in `analytics:` with `provider:` (plausible, umami, goatcounter or google) and `id:`. Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
 - **Bio:** `*stars*` make words bold and `[text](https://…)` makes a link.
 - **Your photo:** put a square picture (at least 192 × 192, JPG, PNG or WebP) in `assets/images/` and set `avatar:` to its path.
 - **Share picture:** set `share_image:` to a 1200 × 630 JPG or PNG. Leave it empty and your avatar is used instead (unless it's an SVG, which social sites can't show).

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Visitor counts, only when analytics: is set in _data/mizar.yml. Mizar sends nothing anywhere without it.
+  script: is for a self-hosted Plausible, Umami or GoatCounter; leave it empty for their own service.
+{%- endcomment -%}
+{%- assign a = site.data.mizar.analytics -%}
+{%- if a.provider and a.id and a.id != '' -%}
+{%- case a.provider -%}
+{%- when "plausible" %}
+<script defer data-domain="{{ a.id }}" src="{{ a.script | default: 'https://plausible.io/js/script.js' }}"></script>
+{%- when "umami" %}
+<script defer data-website-id="{{ a.id }}" src="{{ a.script | default: 'https://cloud.umami.is/script.js' }}"></script>
+{%- when "goatcounter" %}
+<script async data-goatcounter="https://{{ a.id }}.goatcounter.com/count" src="{{ a.script | default: 'https://gc.zgo.at/count.js' }}"></script>
+{%- when "google" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ a.id | url_encode }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',{{ a.id | jsonify }});</script>
+{%- endcase -%}
+{%- endif -%}

@@ -5,7 +5,8 @@ layout: default
 {%- assign p = m.profile -%}
 {%- assign w = m.words -%}
 {%- assign shown = m.links | where_exp: "l", "l.hidden != true" -%}
-{%- if shown.size > 0 %}<a class="skip-link" href="#links">{{ w.skip_link | default: "Skip to links" }}</a>{% endif %}
+{%- assign real = shown | where_exp: "l", "l.heading == nil" -%}
+{%- if real.size > 0 %}<a class="skip-link" href="#links">{{ w.skip_link | default: "Skip to links" }}</a>{% endif %}
 <main class="page" id="main">
   <header class="profile">
     {%- if p.avatar and p.avatar != '' %}
@@ -43,17 +44,41 @@ layout: default
   </div>
   {%- endif %}
 
-  {%- if shown.size > 0 %}
+  {%- if real.size > 0 %}
   <h2 class="visually-hidden" id="links">{{ w.links | default: "Links" }}</h2>
+  {%- comment -%}
+    A line with only heading: starts a new list under a small heading. A heading with no links after it is left out.
+  {%- endcomment -%}
+  {%- assign open = false %}
+  {%- assign pending = '' %}
+  {%- for l in shown %}
+  {%- if l.heading %}
+  {%- if open %}
+  </ul>
+  {%- assign open = false %}
+  {%- endif %}
+  {%- assign pending = l.heading %}
+  {%- continue %}
+  {%- endif %}
+  {%- unless l.url and l.title %}{% continue %}{% endunless %}
+  {%- unless open %}
+  {%- if pending != '' %}
+  <h3 class="links__heading">{{ pending }}</h3>
+  {%- assign pending = '' %}
+  {%- endif %}
   <ul class="links" role="list">
-    {%- for l in shown %}
+  {%- assign open = true %}
+  {%- endunless %}
     {%- comment -%} The grey label: the group, then where the link goes (a web address's domain, an email address or a phone number). {%- endcomment -%}
     {%- assign where = '' %}
     {%- if l.url contains '://' %}{% assign where = l.url | split: '://' | last | split: '/' | first | split: '?' | first | split: '#' | first | remove_first: 'www.' %}
     {%- elsif l.url contains 'mailto:' %}{% assign where = l.url | remove_first: 'mailto:' | split: '?' | first %}
     {%- elsif l.url contains 'tel:' %}{% assign where = l.url | remove_first: 'tel:' %}{% endif %}
     <li>
-      <a class="link" href="{{ l.url | relative_url }}">
+      <a class="link{% if l.image and l.image != '' %} link--image{% endif %}" href="{{ l.url | relative_url }}">
+        {%- if l.image and l.image != '' %}
+        <img class="link__image" src="{{ l.image | relative_url }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+        {%- endif %}
         {%- if l.group or where != '' %}
         <span class="link__kicker">{{ l.group }}{% if l.group and where != '' %} · {% endif %}{{ where }}</span>
         {%- endif %}
@@ -62,7 +87,9 @@ layout: default
         <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </li>
-    {%- endfor %}
+  {%- endfor %}
+  {%- if open %}
   </ul>
+  {%- endif %}
   {%- endif %}
 </main>

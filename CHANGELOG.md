@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-20)
+
+- **Link pictures.** Add `image:` to a link for a small square picture beside it.
+- **Headings between links.** A line with only `heading:` starts a new group under a small heading.
+- **50 social icons**, up from 14: Facebook, WhatsApp, Telegram, Discord, Twitch, Patreon, Ko-fi, Bandcamp, Apple Music and more, plus a phone icon.
+- **Analytics, if you want it.** Set `analytics:` for Plausible, Umami, GoatCounter or Google Analytics. Off unless you fill it in.
+- Still no GitHub Actions and no plugins beyond GitHub's own: everything above works on plain GitHub Pages.
+
 ## 1.0.1 (2026-12-08)
 
 - The demo page now belongs to "Mizar", with plain sample links, and the tab title reads "Mizar — Link-in-bio theme for Jekyll". New share picture to match.
