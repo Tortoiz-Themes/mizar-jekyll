@@ -1,0 +1,18 @@
+{%- comment -%}
+  Prints a link's class, plus its name for your analytics when analytics: is set, so a click is counted as
+  "Instagram" or "The book". Google counts clicks to other sites by itself, by address.
+  Plausible reads the name from a class: + is a space, and = or -- would split it in the wrong place.
+  Umami's names stop at 50 characters, and GoatCounter's can't start with a slash.
+{%- endcomment -%}
+{%- assign click_a = site.data.mizar.analytics -%}
+{%- assign click_name = include.name | strip_html | normalize_whitespace | strip -%}
+{%- assign click_by = '' -%}
+{%- if click_a.id and click_a.id != '' and click_name != '' %}{% assign click_by = click_a.provider %}{% endif -%}
+{%- case click_by -%}
+{%- when 'plausible' -%}class="{{ include.class }} plausible-event-name={{ click_name | replace: '=', ' ' | replace: '--', '-' | replace: '--', '-' | normalize_whitespace | strip | replace: ' ', '+' | escape_once }}"
+{%- when 'umami' -%}class="{{ include.class }}" data-umami-event="{{ click_name | slice: 0, 50 | strip | escape_once }}"
+{%- when 'goatcounter' -%}
+{%- assign click_path = click_name %}{% assign click_first = click_name | slice: 0 %}{% if click_first == '/' %}{% assign click_path = click_name | remove_first: '/' %}{% endif -%}
+class="{{ include.class }}" data-goatcounter-click="{{ click_path | escape_once }}" data-goatcounter-title="{{ click_name | escape_once }}"
+{%- else -%}class="{{ include.class }}"
+{%- endcase -%}

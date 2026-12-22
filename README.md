@@ -50,7 +50,7 @@ The [full checklist](https://tortoizthemes.com/docs/mizar/deploy/#check-your-pag
 - **Fast and private.** One small font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers.
 - **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
 - **Share-ready.** A share picture for social media, a sitemap, and structured data that tells search engines who the page is about.
-- **Analytics if you want it.** Plausible, Umami, GoatCounter or Google Analytics with two lines of settings. Off until you add them.
+- **Analytics if you want it.** Plausible, Umami, GoatCounter or Google Analytics with two lines of settings, including which links get clicked. Off until you add them.
 
 ## What Mizar is not
 
@@ -97,7 +97,7 @@ social:
 - **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `assets/images/`. It shows beside the link.
 - **Headings:** a line with only `heading:` starts a new group of links under a small heading.
 - **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say.
-- **Analytics:** fill in `analytics:` with `provider:` (plausible, umami, goatcounter or google) and `id:`. Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
+- **Analytics:** fill in `analytics:` with `provider:` (plausible, umami, goatcounter or google) and `id:`. It counts visits, and clicks on each link by name (Google: by address). Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
 - **Bio:** `*stars*` make words bold and `[text](https://…)` makes a link.
 - **Your photo:** put a square picture (at least 192 × 192, JPG, PNG or WebP) in `assets/images/` and set `avatar:` to its path.
 - **Share picture:** set `share_image:` to a 1200 × 630 JPG or PNG. Leave it empty and your avatar is used instead (unless it's an SVG, which social sites can't show).

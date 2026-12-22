@@ -31,13 +31,13 @@ layout: default
   {%- if has_button or m.social.size > 0 %}
   <div class="actions">
     {%- if has_button %}
-    <a class="pill" href="{{ p.button.url }}">{{ p.button.label }}</a>
+    <a {% include click.html class="pill" name=p.button.label %} href="{{ p.button.url }}">{{ p.button.label }}</a>
     {%- endif %}
     {%- if m.social.size > 0 %}
     <ul class="social" role="list">
       {%- for s in m.social %}
       {%- capture name %}{% if s.label %}{{ s.label }}{% else %}{% include icon-label.html name=s.icon %}{% endif %}{% endcapture %}
-      <li><a class="social__link" href="{{ s.url }}" aria-label="{{ name | strip }}" title="{{ name | strip }}">{% include icon.html name=s.icon %}</a></li>
+      <li><a {% include click.html class="social__link" name=name %} href="{{ s.url }}" aria-label="{{ name | strip }}" title="{{ name | strip }}">{% include icon.html name=s.icon %}</a></li>
       {%- endfor %}
     </ul>
     {%- endif %}
@@ -75,7 +75,8 @@ layout: default
     {%- elsif l.url contains 'mailto:' %}{% assign where = l.url | remove_first: 'mailto:' | split: '?' | first %}
     {%- elsif l.url contains 'tel:' %}{% assign where = l.url | remove_first: 'tel:' %}{% endif %}
     <li>
-      <a class="link{% if l.image and l.image != '' %} link--image{% endif %}" href="{{ l.url | relative_url }}">
+      {%- assign link_class = 'link' %}{% if l.image and l.image != '' %}{% assign link_class = 'link link--image' %}{% endif %}
+      <a {% include click.html class=link_class name=l.title %} href="{{ l.url | relative_url }}">
         {%- if l.image and l.image != '' %}
         <img class="link__image" src="{{ l.image | relative_url }}" alt="" width="56" height="56" loading="lazy" decoding="async">
         {%- endif %}

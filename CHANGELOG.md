@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+- **Click counts.** With `analytics:` on, Plausible, Umami and GoatCounter now count clicks on your button, social icons and links by name, such as "Instagram". Google Analytics counts clicks to other sites by address, on its own.
+- Plausible now loads its `script.tagged-events.js`. If you host Plausible yourself and set `script:`, change the end of that address to match, or clicks won't be counted.
+
 ## 1.1.0 (2026-12-20)
 
 - **Link pictures.** Add `image:` to a link for a small square picture beside it.

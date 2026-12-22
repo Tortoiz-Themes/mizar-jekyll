@@ -1,12 +1,12 @@
 {%- comment -%}
-  Visitor counts, only when analytics: is set in _data/mizar.yml. Mizar sends nothing anywhere without it.
+  Visitor and click counts, only when analytics: is set in _data/mizar.yml. Mizar sends nothing anywhere without it.
   script: is for a self-hosted Plausible, Umami or GoatCounter; leave it empty for their own service.
 {%- endcomment -%}
 {%- assign a = site.data.mizar.analytics -%}
 {%- if a.provider and a.id and a.id != '' -%}
 {%- case a.provider -%}
 {%- when "plausible" %}
-<script defer data-domain="{{ a.id }}" src="{{ a.script | default: 'https://plausible.io/js/script.js' }}"></script>
+<script defer data-domain="{{ a.id }}" src="{{ a.script | default: 'https://plausible.io/js/script.tagged-events.js' }}"></script>
 {%- when "umami" %}
 <script defer data-website-id="{{ a.id }}" src="{{ a.script | default: 'https://cloud.umami.is/script.js' }}"></script>
 {%- when "goatcounter" %}
