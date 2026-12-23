@@ -4,7 +4,16 @@ layout: default
 {%- assign m = site.data.mizar -%}
 {%- assign p = m.profile -%}
 {%- assign w = m.words -%}
-{%- assign shown = m.links | where_exp: "l", "l.hidden != true" -%}
+{%- comment -%} The links to show today: not hidden, and between from: and until: (both days included). {%- endcomment -%}
+{%- assign today = site.time | date: '%Y%m%d' | plus: 0 -%}
+{%- assign shown = '' | split: '' -%}
+{%- for l in m.links -%}
+{%- assign from = l.from | date: '%Y%m%d' | plus: 0 -%}
+{%- assign until = l.until | date: '%Y%m%d' | plus: 0 -%}
+{%- if l.hidden == true or from > today %}{% continue %}{% endif -%}
+{%- if until > 0 and until < today %}{% continue %}{% endif -%}
+{%- assign shown = shown | push: l -%}
+{%- endfor -%}
 {%- assign real = shown | where_exp: "l", "l.heading == nil" -%}
 {%- if real.size > 0 %}<a class="skip-link" href="#links">{{ w.skip_link | default: "Skip to links" }}</a>{% endif %}
 <main class="page" id="main">
@@ -28,16 +37,21 @@ layout: default
   {%- endif %}
 
   {%- assign has_button = false %}{% if p.button.url and p.button.label %}{% assign has_button = true %}{% endif %}
-  {%- if has_button or m.social.size > 0 %}
+  {%- assign has_contact = false %}{% if m.contact.phone or m.contact.email %}{% assign has_contact = true %}{% endif %}
+  {%- if has_button or has_contact or m.social.size > 0 %}
   <div class="actions">
     {%- if has_button %}
     <a {% include click.html class="pill" name=p.button.label %} href="{{ p.button.url }}">{{ p.button.label }}</a>
+    {%- endif %}
+    {%- if has_contact %}
+    {%- assign save_contact = w.save_contact | default: "Save my contact" %}
+    <a {% include click.html class="pill pill--line" name=save_contact %} href="{{ '/contact.vcf' | relative_url }}">{{ save_contact }}</a>
     {%- endif %}
     {%- if m.social.size > 0 %}
     <ul class="social" role="list">
       {%- for s in m.social %}
       {%- capture name %}{% if s.label %}{{ s.label }}{% else %}{% include icon-label.html name=s.icon %}{% endif %}{% endcapture %}
-      <li><a {% include click.html class="social__link" name=name %} href="{{ s.url }}" aria-label="{{ name | strip }}" title="{{ name | strip }}">{% include icon.html name=s.icon %}</a></li>
+      <li><a {% include click.html class="social__link" name=name %} href="{{ s.url }}"{% if s.url contains '://' %} rel="me"{% endif %} aria-label="{{ name | strip }}" title="{{ name | strip }}">{% include icon.html name=s.icon %}</a></li>
       {%- endfor %}
     </ul>
     {%- endif %}

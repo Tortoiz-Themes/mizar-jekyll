@@ -1,0 +1,2 @@
+{%- comment -%} Commas, semicolons and backslashes have a meaning in a contact card, so they get a backslash. {%- endcomment -%}
+{{- include.text | normalize_whitespace | strip | replace: '\', '\\\\' | replace: ',', '\,' | replace: ';', '\;' -}}

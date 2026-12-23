@@ -1,0 +1,25 @@
+---
+# The contact card behind the "Save my contact" button (vCard 3.0). Empty until contact: is filled in, in _data/mizar.yml.
+layout: null
+---
+{%- assign c = site.data.mizar.contact -%}
+{%- if c.phone or c.email -%}
+{%- assign crlf = '%0D%0A' | url_decode -%}
+{%- assign home = '/' | absolute_url -%}
+{%- assign full = c.name | default: site.data.mizar.profile.name | normalize_whitespace | strip -%}
+{%- comment -%} The last word is the family name, so address books can sort by it. {%- endcomment -%}
+{%- comment -%} YAML reads an unquoted +15550100 as a number and drops the plus: put it back. {%- endcomment -%}
+{%- assign phone = c.phone -%}
+{%- assign digits = phone | plus: 0 -%}
+{%- if phone and phone == digits %}{% assign phone = phone | prepend: '+' %}{% endif -%}
+{%- assign parts = full | split: ' ' -%}
+{%- assign family = '' -%}
+{%- assign given = full -%}
+{%- if parts.size > 1 %}{% assign family = parts | last %}{% assign given = parts | pop | join: ' ' %}{% endif -%}
+BEGIN:VCARD{{ crlf }}VERSION:3.0{{ crlf }}N:{% include vcard-text.html text=family %};{% include vcard-text.html text=given %};;;{{ crlf }}FN:{% include vcard-text.html text=full %}{{ crlf }}
+{%- if c.company %}ORG:{% include vcard-text.html text=c.company %}{{ crlf }}{% endif -%}
+{%- if c.job %}TITLE:{% include vcard-text.html text=c.job %}{{ crlf }}{% endif -%}
+{%- if c.phone %}TEL;TYPE=CELL:{% include vcard-text.html text=phone %}{{ crlf }}{% endif -%}
+{%- if c.email %}EMAIL;TYPE=INTERNET:{% include vcard-text.html text=c.email %}{{ crlf }}{% endif -%}
+URL:{{ c.website | default: home | strip }}{{ crlf }}END:VCARD{{ crlf }}
+{%- endif -%}
