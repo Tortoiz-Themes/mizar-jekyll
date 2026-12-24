@@ -1,0 +1,11 @@
+{%- comment -%}
+  Launch mode: while launch: is set in _data/mizar.yml, every visitor to the home page goes to one address.
+  The dates are checked in the browser, so it starts and stops on time without a rebuild.
+  Add ?stay to your page's address to see the page itself. The page fades back in after 3 seconds
+  in case the address opens a download or an app instead of a page.
+{%- endcomment -%}
+{%- assign g = site.data.mizar.launch -%}
+{%- assign launch_start = g.url | slice: 0, 4 -%}
+{%- if launch_start == 'http' %}
+<script data-url="{{ g.url | strip | escape_once }}"{% if g.from %} data-from="{{ g.from | date: '%Y-%m-%d' }}"{% endif %}{% if g.until %} data-until="{{ g.until | date: '%Y-%m-%d' }}"{% endif %}>(function(d,h){var u=d.url,n=Date.now(),here=location.href.split(/[?#]/)[0];if(n<Date.parse(d.from)||n>=Date.parse(d.until)+864e5||/[?&]stay\b/.test(location.search)||new URL(u).href.split(/[?#]/)[0]===here)return;h.style.opacity=0;setTimeout(function(){h.style.opacity=''},3000);location.replace(u)})(document.currentScript.dataset,document.documentElement)</script>
+{%- endif -%}

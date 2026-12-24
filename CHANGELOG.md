@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 (2026-12-24)
+
+- **Launch mode.** Fill in `launch:` with one address and every visitor goes straight there, for a new book, a sale or an event. Your page comes back by itself after the last day. Off unless you fill it in.
+- `from:` and `until:` are optional. They're checked in the visitor's browser, so launch mode starts and stops on time without a rebuild.
+- Add `?stay` to your page's address to see your own page while it's on.
+- New file: `_includes/launch.html`. Copy it along with `_includes/head.html` if you're updating an older page.
+
 ## 1.3.0 (2026-12-23)
 
 - **Scheduled links.** Add `from:` and `until:` dates to a link and it shows only between them, both days included. The page checks the dates when it builds, so commit any small edit on the day to update it.
