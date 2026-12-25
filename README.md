@@ -45,6 +45,7 @@ The [full checklist](https://tortoizthemes.com/docs/mizar/deploy/#check-your-pag
 - **Free hosting on GitHub Pages.** No GitHub Actions, no build tools, no custom plugins. Edit on github.com and the page updates in about a minute.
 - **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast"), a one-line note and a small picture, and shows the site it leads to. Headings split a long list into groups.
 - **Launch mode.** One setting sends every visitor straight to a new book, a sale or an event, then your page comes back by itself.
+- **A badge after your name,** if you want one: a small tick in your preset's colour.
 - **A "Save my contact" button,** if you want it. It opens a contact card people can add to their phone.
 - **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
 - **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
@@ -99,6 +100,7 @@ social:
 - **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `assets/images/`. It shows beside the link.
 - **Headings:** a line with only `heading:` starts a new group of links under a small heading.
 - **Scheduled links:** `from:` and `until:` (dates like `2027-03-01`) set the first and last day a link shows. The page checks the dates when it builds, so commit any small edit on the day to update it.
+- **Badge:** set `badge: true` under `profile:` for a small tick after your name. It's decoration, not proof of who you are.
 - **Launch mode:** fill in `launch:` with a `url:` and every visitor goes there. `from:` and `until:` (dates like `2027-03-01`) are optional. To see your own page meanwhile, add `?stay` to its address.
 - **Contact card:** fill in `contact:` with a `phone:` (in quotes, like `"+1 555 0100"`) or an `email:`, and a "Save my contact" button shows beside your main one. Anyone can read what you put there.
 - **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say. Each web link carries `rel="me"`, so Mastodon can verify your page.

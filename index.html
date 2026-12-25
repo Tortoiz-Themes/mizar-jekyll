@@ -25,7 +25,7 @@ layout: default
     <span class="profile__avatar profile__avatar--initials" aria-hidden="true">{{ words.first | slice: 0 }}{% if words.size > 1 %}{{ words.last | slice: 0 }}{% endif %}</span>
     {%- endif %}
     <div class="profile__text">
-      <h1 class="profile__name">{{ p.name }}</h1>
+      <h1 class="profile__name">{{ p.name }}{% if p.badge == true %}&nbsp;<svg class="profile__badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A4.7 4.7 0 0 1 19.07 4.93A4.7 4.7 0 0 1 22 12A4.7 4.7 0 0 1 19.07 19.07A4.7 4.7 0 0 1 12 22A4.7 4.7 0 0 1 4.93 19.07A4.7 4.7 0 0 1 2 12A4.7 4.7 0 0 1 4.93 4.93A4.7 4.7 0 0 1 12 2Z"/><path class="profile__check" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 12.4 2.8 2.8 5.4-5.8"/></svg>{% endif %}</h1>
       {%- if p.line and p.line != '' %}
       <p class="profile__line">{{ p.line }}</p>
       {%- endif %}
