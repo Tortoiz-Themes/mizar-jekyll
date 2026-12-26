@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-What this licence covers
-
-- All code, layouts, styles and demo content in this repository.
-- The demo avatar (assets/images/avatar.svg), the share picture and the favicon.
-
-Not covered:
-- The Source Serif 4 font in assets/fonts/ is by Adobe, used under the SIL Open Font
-  License 1.1 (assets/fonts/OFL.txt).
-- The brand icons in _includes/icon.html come from Simple Icons (simpleicons.org, CC0).
-  The brands themselves are trademarks of their owners.

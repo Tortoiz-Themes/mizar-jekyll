@@ -157,7 +157,7 @@ Then open http://localhost:4000. The `Gemfile` uses the same versions GitHub Pag
 
 ## Licence and credits
 
-MIT, for the code, the demo avatar and the share picture. See [LICENSE](LICENSE).
+MIT, for the code, the demo avatar and the share picture. See [LICENSE](LICENSE), and [NOTICE](NOTICE) for the font and the brand icons.
 
 - [Source Serif 4](https://github.com/adobe-fonts/source-serif) by Adobe, under the SIL Open Font License.
 - Brand icons from [Simple Icons](https://simpleicons.org) (CC0). The brands are trademarks of their owners.
