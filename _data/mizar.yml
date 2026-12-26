@@ -1,7 +1,8 @@
 # Everything on your page lives in this one file.
 # Save it, and GitHub Pages rebuilds your site in about a minute.
 
-# The colour of the main button, link hovers and focus rings: ink | moss | clay
+# The colour of the main button, link hovers and focus rings:
+# ink | moss | clay | sea | plum | rose
 preset: ink
 
 # Light or dark: auto follows the visitor's device | light | dark

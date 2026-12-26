@@ -48,7 +48,7 @@ The [full checklist](https://tortoizthemes.com/docs/mizar/deploy/#check-your-pag
 - **A badge after your name,** if you want one: a small tick in your preset's colour.
 - **A "Save my contact" button,** if you want it. It opens a contact card people can add to their phone.
 - **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
-- **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
+- **Six colour presets** (ink, moss, clay, sea, plum, rose), each with a light and a dark version, picked with one line.
 - **Light and dark mode** that follows the visitor's device, with a switch that remembers their choice.
 - **Fast and private.** One small font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers.
 - **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
@@ -66,7 +66,7 @@ The [full checklist](https://tortoizthemes.com/docs/mizar/deploy/#check-your-pag
 All of it is in `_data/mizar.yml`:
 
 ```yaml
-preset: ink            # ink | moss | clay
+preset: ink            # ink | moss | clay | sea | plum | rose
 color_scheme: auto     # auto follows the visitor | light | dark
 
 profile:
