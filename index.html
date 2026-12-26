@@ -4,14 +4,15 @@ layout: default
 {%- assign m = site.data.mizar -%}
 {%- assign p = m.profile -%}
 {%- assign w = m.words -%}
-{%- comment -%} The links to show today: not hidden, and between from: and until: (both days included). {%- endcomment -%}
+{%- comment -%} The links for the page: not hidden, and not past their last day. Ones that haven't started are in the page but hidden; _includes/dates.html shows them on time. {%- endcomment -%}
 {%- assign today = site.time | date: '%Y%m%d' | plus: 0 -%}
 {%- assign shown = '' | split: '' -%}
+{%- assign dated = false -%}
 {%- for l in m.links -%}
-{%- assign from = l.from | date: '%Y%m%d' | plus: 0 -%}
 {%- assign until = l.until | date: '%Y%m%d' | plus: 0 -%}
-{%- if l.hidden == true or from > today %}{% continue %}{% endif -%}
+{%- if l.hidden == true %}{% continue %}{% endif -%}
 {%- if until > 0 and until < today %}{% continue %}{% endif -%}
+{%- if l.from or l.until %}{% assign dated = true %}{% endif -%}
 {%- assign shown = shown | push: l -%}
 {%- endfor -%}
 {%- assign real = shown | where_exp: "l", "l.heading == nil" -%}
@@ -66,18 +67,21 @@ layout: default
   {%- assign open = false %}
   {%- assign pending = '' %}
   {%- for l in shown %}
+  {%- assign from = l.from | date: '%Y%m%d' | plus: 0 %}
+  {%- capture dates %}{% if l.from %} data-from="{{ l.from | date: '%Y-%m-%d' }}"{% endif %}{% if l.until %} data-until="{{ l.until | date: '%Y-%m-%d' }}"{% endif %}{% if from > today %} hidden{% endif %}{% endcapture %}
   {%- if l.heading %}
   {%- if open %}
   </ul>
   {%- assign open = false %}
   {%- endif %}
   {%- assign pending = l.heading %}
+  {%- assign pending_dates = dates %}
   {%- continue %}
   {%- endif %}
   {%- unless l.url and l.title %}{% continue %}{% endunless %}
   {%- unless open %}
   {%- if pending != '' %}
-  <h3 class="links__heading">{{ pending }}</h3>
+  <h3 class="links__heading"{{ pending_dates }}>{{ pending }}</h3>
   {%- assign pending = '' %}
   {%- endif %}
   <ul class="links" role="list">
@@ -88,8 +92,8 @@ layout: default
     {%- if l.url contains '://' %}{% assign where = l.url | split: '://' | last | split: '/' | first | split: '?' | first | split: '#' | first | remove_first: 'www.' %}
     {%- elsif l.url contains 'mailto:' %}{% assign where = l.url | remove_first: 'mailto:' | split: '?' | first %}
     {%- elsif l.url contains 'tel:' %}{% assign where = l.url | remove_first: 'tel:' %}{% endif %}
-    <li>
-      {%- assign link_class = 'link' %}{% if l.image and l.image != '' %}{% assign link_class = 'link link--image' %}{% endif %}
+    <li{{ dates }}>
+      {%- assign link_class = 'link' %}{% if l.featured == true %}{% assign link_class = link_class | append: ' link--featured' %}{% endif %}{% if l.image and l.image != '' %}{% assign link_class = link_class | append: ' link--image' %}{% endif %}
       <a {% include click.html class=link_class name=l.title %} href="{{ l.url | relative_url }}">
         {%- if l.image and l.image != '' %}
         <img class="link__image" src="{{ l.image | relative_url }}" alt="" width="56" height="56" loading="lazy" decoding="async">
@@ -105,6 +109,9 @@ layout: default
   {%- endfor %}
   {%- if open %}
   </ul>
+  {%- endif %}
+  {%- if dated %}
+  {% include dates.html %}
   {%- endif %}
   {%- endif %}
 </main>

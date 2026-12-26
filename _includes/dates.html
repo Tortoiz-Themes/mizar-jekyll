@@ -1,0 +1,5 @@
+{%- comment -%}
+  Shows and hides links with from: and until: by the visitor's clock (UTC days), so they change
+  on time without a rebuild. A list or heading left with nothing in it is hidden too.
+{%- endcomment -%}
+<script>(function(n){document.querySelectorAll('[data-from],[data-until],.links__heading').forEach(function(e){var d=e.dataset;e.hidden=n<Date.parse(d.from)||n>=Date.parse(d.until)+864e5});document.querySelectorAll('.links').forEach(function(u){var h=u.previousElementSibling;u.hidden=!u.querySelector('li:not([hidden])');if(u.hidden&&h.matches('.links__heading'))h.hidden=true})})(Date.now())</script>
